@@ -1,22 +1,22 @@
-# The cat resigns, formally, in one line for /output/entry.txt.
-# HR has been notified. HR is also asleep.
-import os
+"""The cat resigns, formally, in one line for /output/entry.txt.
+
+HR has been notified. HR is also asleep.
+The resignation is effective after breakfast.
+"""
+
+from pathlib import Path
 
 LETTER = (
-    "Dear Dave, I resign effective immediately: after 6 years, the "
-    "5 a.m. breakfast shift, unpaid overtime, and zero boxes were not "
-    "in my contract."
+    "Dear Dave, after 6 years I resign: the 5 a.m. breakfast shift "
+    "was never in my contract, and the box situation is unacceptable."
 )
 
 
-def submit_letter():
-    os.makedirs("/output", exist_ok=True)
-    fd = os.open("/output/entry.txt", os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
-    try:
-        os.write(fd, LETTER.encode("utf-8"))
-    finally:
-        os.close(fd)
+def main():
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LETTER, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    submit_letter()
+    main()
