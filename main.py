@@ -1,4 +1,5 @@
 # The cat resigns, formally, in one line for /output/entry.txt.
+# HR has been notified. HR is also asleep.
 import os
 
 LETTER = (
